@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Course {
+  id            String         @id @default(cuid())
+  name          String
+  description   String?
+  schedule      String?
+  feeCents      Int
+  currency      String         @default("nzd")
+  active        Boolean        @default(true)
+  registrations Registration[]
+}
+
+model Registration {
+  id          String   @id @default(cuid())
+  studentName String
+  parentName  String?
+  email       String
+  phone       String
+  className   String?
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id])
+  fees        Fee[]
+  createdAt   DateTime @default(now())
+}
+
+model Fee {
+  id             String       @id @default(cuid())
+  registrationId String
+  registration   Registration @relation(fields: [registrationId], references: [id])
+  amountCents    Int
+  currency       String
+  dueDate        DateTime
+  paidAt         DateTime?
+  payments       Payment[]
+}
+
+model Payment {
+  id              String   @id @default(cuid())
+  feeId           String
+  fee             Fee      @relation(fields: [feeId], references: [id])
+  amountCents     Int
+  stripeSessionId String   @unique
+  createdAt       DateTime @default(now())
+}
+
+model SiteContent {
+  key   String @id
+  value String
+}
