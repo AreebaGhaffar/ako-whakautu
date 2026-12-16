@@ -15,3 +15,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project: Ako Whakautu
+Academy registration, fee payment and AI assistant portal.
+
+Features: editable intro page, registration form, Stripe Checkout payments,
+fee tracking (paid / pending / overdue), single-owner admin panel,
+Gemini assistant, setup guide and .env.example.
+
+## Stack (do not change)
+Next.js 16 App Router, TypeScript, Tailwind, PostgreSQL, Prisma 7 (NOT 8),
+Stripe Checkout, Google Gemini.
+
+## Rules
+- Build only the step I ask for. Ask before adding any package.
+- Secrets go only in .env. Never commit .env. Keep .env.example updated.
+- Validate all input on the server. Check owner login on every admin action.
+- Hash passwords. Never collect or store card details.
+- Mark a fee as paid only from a verified Stripe webhook.
+- Store money as integer cents.
+- Never send student or parent personal data to Gemini.
+- Mobile-first. Editable text lives in the database, not in code.
+- Use only dummy data during development.
