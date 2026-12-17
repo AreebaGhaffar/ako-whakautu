@@ -36,12 +36,16 @@ export default async function RegistrationsPage({
 
   return (
     <main className="mx-auto max-w-2xl space-y-4 p-6">
-      <Link href="/admin" className="underline">← Dashboard</Link>
+      <Link href="/admin" className="underline">
+        ← Dashboard
+      </Link>
       <h1 className="text-2xl font-bold">Registrations and fees</h1>
       <nav className="flex gap-4 underline">
         <Link href="/admin/registrations">All</Link>
         {["Pending", "Overdue", "Paid"].map((s) => (
-          <Link key={s} href={`/admin/registrations?status=${s}`}>{s}</Link>
+          <Link key={s} href={`/admin/registrations?status=${s}`}>
+            {s}
+          </Link>
         ))}
       </nav>
 
@@ -51,13 +55,18 @@ export default async function RegistrationsPage({
         <article key={f.id} className="rounded border bg-background p-4">
           <div className="flex items-start justify-between gap-3">
             <h2 className="font-bold">{f.registration.studentName}</h2>
-            <span className={`rounded px-2 py-1 text-sm ${colour[f.status]}`}>{f.status}</span>
+            <span className={`rounded px-2 py-1 text-sm ${colour[f.status]}`}>
+              {f.status}
+            </span>
           </div>
           <p>
             {f.registration.course.name}
             {f.registration.className && `, ${f.registration.className}`}
           </p>
-          <p>{f.currency.toUpperCase()} {(f.amountCents / 100).toFixed(2)}, due {date(f.dueDate)}</p>
+          <p>
+            {f.currency.toUpperCase()} {(f.amountCents / 100).toFixed(2)}, due{" "}
+            {date(f.dueDate)}
+          </p>
           <p className="break-words text-sm">
             {f.registration.parentName && `${f.registration.parentName}, `}
             {f.registration.email}, {f.registration.phone}
@@ -67,6 +76,12 @@ export default async function RegistrationsPage({
               Paid {(p.amountCents / 100).toFixed(2)} on {date(p.createdAt)}
             </p>
           ))}
+          <Link
+            href={`/admin/registrations/${f.registration.id}`}
+            className="underline"
+          >
+            Manage student
+          </Link>
         </article>
       ))}
     </main>
