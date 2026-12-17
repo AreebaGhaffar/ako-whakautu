@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ako Whakautu
 
-## Getting Started
+Academy registration, card payments, fee tracking and an AI assistant.
+Built with Next.js, PostgreSQL, Prisma, Stripe Checkout and Google Gemini.
 
-First, run the development server:
+## Requirements
+Node.js 24 LTS, a PostgreSQL database, a Stripe account and a Gemini API key.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup
+1. Copy `.env.example` to `.env` and fill in the values.
+2. Install: `npm install`
+3. Create the tables: `npx prisma migrate deploy`
+4. Create the owner login: `npm run seed`
+5. Build and start: `npm run build`, then `npm start`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Settings
+| Name | Meaning |
+|---|---|
+| DATABASE_URL | PostgreSQL connection string |
+| AUTH_SECRET | Random text, 32+ characters |
+| ADMIN_EMAIL, ADMIN_PASSWORD | Owner login (password 12+ characters) |
+| APP_URL | Public site address, no slash at the end |
+| STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET | From your Stripe account |
+| GEMINI_API_KEY, GEMINI_MODEL | From Google AI Studio |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Stripe and Gemini keys can also be saved in Admin > Settings.
+Changing AUTH_SECRET means re-entering saved keys and resending payment links.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stripe webhook
+Add an endpoint `https://YOUR-SITE/api/stripe/webhook` with the events
+`checkout.session.completed` and `checkout.session.async_payment_succeeded`,
+then copy its signing secret.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+- Use HTTPS in production.
+- Do not put personal data in the AI assistant notes.
+- Login and assistant rate limits assume a single server instance.
+- Back up the database regularly.
