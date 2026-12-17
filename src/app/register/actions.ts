@@ -1,4 +1,5 @@
 "use server";
+import { payPath } from "@/lib/paylink";
 
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -26,7 +27,8 @@ export async function register(form: FormData) {
   });
   if (!course) redirect("/register?error=1");
 
-  await db.registration.create({
+  const reg = await db.registration.create({
+    include: { fees: true },
     data: {
       studentName,
       parentName: parentName || null,
@@ -44,5 +46,5 @@ export async function register(form: FormData) {
     },
   });
 
-  redirect("/register?done=1");
+  redirect(payPath(reg.fees[0].id));
 }
