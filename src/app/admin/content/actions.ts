@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 
 export async function saveContent(form: FormData) {
   await requireAdmin();
-  for (const key of ["title", "intro", "button"]) {
+  for (const key of ["title", "intro", "button", "notes"]) {
     const value = String(form.get(key) ?? "").trim().slice(0, 3000);
     await db.siteContent.upsert({
       where: { key },
