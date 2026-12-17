@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { payPath, validPayToken } from "@/lib/paylink";
+import { getSetting } from "@/lib/settings";
 
 export async function checkout(feeId: string, token: string) {
   if (!validPayToken(feeId, token)) notFound();
@@ -13,7 +14,7 @@ export async function checkout(feeId: string, token: string) {
   });
   if (!fee || fee.paidAt) notFound();
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+  const stripe = new Stripe(await getSetting("STRIPE_SECRET_KEY"));
   const back = `${process.env.APP_URL}${payPath(fee.id)}`;
   const session = await stripe.checkout.sessions.create({
     mode: "payment",

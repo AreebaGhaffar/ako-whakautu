@@ -2,6 +2,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 import { db } from "@/lib/db";
+import { getSetting } from "@/lib/settings";
 
 let windowStart = 0;
 let count = 0;
@@ -20,7 +21,7 @@ export async function ask(question: string): Promise<string> {
       `${c.name}: ${c.description ?? ""} Timings: ${c.schedule ?? "not listed"}. ` +
       `Fee: ${c.currency.toUpperCase()} ${(c.feeCents / 100).toFixed(2)}`).join("\n");
 
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const ai = new GoogleGenAI({ apiKey: await getSetting("GEMINI_API_KEY") });
     const res = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       contents: q,

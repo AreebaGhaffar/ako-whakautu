@@ -1,14 +1,15 @@
 import Stripe from "stripe";
 import { db } from "@/lib/db";
+import { getSetting } from "@/lib/settings";
 
 export async function POST(req: Request) {
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+  const stripe = new Stripe(await getSetting("STRIPE_SECRET_KEY"));
   let event: Stripe.Event;
   try {
     event = stripe.webhooks.constructEvent(
       await req.text(),
       req.headers.get("stripe-signature") ?? "",
-      process.env.STRIPE_WEBHOOK_SECRET!,
+      await getSetting("STRIPE_WEBHOOK_SECRET"),
     );
   } catch {
     return new Response("Invalid signature", { status: 400 });
