@@ -28,7 +28,7 @@ export async function ask(question: string): Promise<string> {
       config: {
         maxOutputTokens: 800,
         systemInstruction:
-          "You are the assistant for an academy. Reply briefly, in plain text, in the " +
+          "You are the assistant for an academy. Reply in one or two friendly, complete sentences, in plain text, in the " +
           "language of the question. Use only the facts below. If the answer is not " +
           "there, say so and suggest contacting the academy.\n\n" +
           `Courses:\n${facts}\n\nAcademy notes:\n${notes?.value ?? "none"}`,
